@@ -21,7 +21,7 @@ import { type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Skeleton } from '@/components/ui/skeleton'
 
-type StatCardTone = 'rose' | 'teal' | 'gray'
+type StatCardTone = 'rose' | 'teal' | 'gray' | 'blue'
 type StatCardSparklineVariant = 'bars' | 'line'
 type StatCardDetailTone =
   | 'default'
@@ -54,12 +54,21 @@ const TONE_CLASSES: Record<StatCardTone, string> = {
   rose: 'from-rose-500/80 via-rose-300/70 to-rose-200/20 dark:from-rose-400/70 dark:via-rose-500/30 dark:to-rose-500/5',
   teal: 'from-teal-500/80 via-teal-300/70 to-teal-200/20 dark:from-teal-400/70 dark:via-teal-500/30 dark:to-teal-500/5',
   gray: 'from-muted-foreground/50 via-muted-foreground/20 to-transparent dark:from-muted-foreground/40 dark:via-muted-foreground/20',
+  blue: 'from-blue-500/80 via-blue-300/70 to-blue-200/20 dark:from-blue-400/70 dark:via-blue-500/30 dark:to-blue-500/5',
+}
+
+const ICON_TONE_CLASSES: Record<StatCardTone, string> = {
+  rose: 'text-rose-500 dark:text-rose-400',
+  teal: 'text-teal-500 dark:text-teal-400',
+  gray: 'text-muted-foreground',
+  blue: 'text-blue-500 dark:text-blue-400',
 }
 
 const LINE_TONE_CLASSES: Record<StatCardTone, string> = {
-  rose: 'text-warning',
-  teal: 'text-primary',
+  rose: 'text-rose-500',
+  teal: 'text-teal-500',
   gray: 'text-muted-foreground',
+  blue: 'text-blue-500',
 }
 
 const DETAIL_TONE_CLASSES: Record<StatCardDetailTone, string> = {
@@ -182,7 +191,7 @@ function StatCardDetails(props: { details: StatCardDetail[] }) {
       {props.details.map((detail) => (
         <div
           key={detail.label}
-          className='bg-muted/40 rounded-lg border border-transparent px-2.5 py-2'
+          className='bg-muted/30 rounded-lg border border-border/30 px-2.5 py-2 transition-all duration-200 hover:bg-muted/50'
         >
           <div className='text-muted-foreground truncate text-[11px] leading-none font-medium'>
             {detail.label}
@@ -208,16 +217,19 @@ export function StatCard(props: StatCardProps) {
   const sparklineVariant = props.sparklineVariant ?? 'bars'
 
   return (
-    <div className='group flex min-h-32 flex-col justify-between gap-3'>
+    <div className='group flex min-h-32 flex-col justify-between gap-3 p-3 rounded-xl bg-background/60 border border-border/30 transition-all duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]'>
       <div className='flex items-start justify-between gap-1'>
-        <div className='text-muted-foreground flex items-center gap-1.5 text-xs font-medium sm:gap-2'>
-          <Icon
-            className='text-muted-foreground/60 size-3.5 shrink-0'
-            aria-hidden='true'
-          />
-          <span className='line-clamp-2 leading-snug'>{props.title}</span>
+        <div className='flex items-center gap-2'>
+          <div className={cn('p-1.5 rounded-lg bg-muted/50', ICON_TONE_CLASSES[tone])}>
+            <Icon className='size-4 shrink-0' aria-hidden='true' />
+          </div>
+          <span className='text-muted-foreground text-xs font-medium line-clamp-2 leading-snug'>
+            {props.title}
+          </span>
         </div>
-        {props.action && <div className='shrink-0'>{props.action}</div>}
+        {props.action && (
+          <div className='shrink-0'>{props.action}</div>
+        )}
       </div>
 
       {props.loading ? (

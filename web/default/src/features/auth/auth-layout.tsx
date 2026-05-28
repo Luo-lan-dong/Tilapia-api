@@ -38,7 +38,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       {/* 渐变背景 - 与主页Hero保持一致 */}
       <div
         aria-hidden
-        className='pointer-events-none absolute inset-0 -z-10 opacity-25 dark:opacity-[0.12]'
+        className='pointer-events-none absolute inset-0 -z-10 opacity-30 dark:opacity-[0.15]'
         style={{
           background: [
             'radial-gradient(ellipse 60% 50% at 20% 20%, oklch(0.72 0.18 250 / 80%) 0%, transparent 70%)',
@@ -57,7 +57,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       {/* Logo 链接 */}
       <Link
         to='/'
-        className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
+        className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-all hover:opacity-80 sm:top-8 sm:left-8'
       >
         <div className='relative h-8 w-8'>
           {loading ? (
@@ -66,26 +66,41 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             <img
               src={logo}
               alt={t('Logo')}
-              className='h-8 w-8 rounded-full object-cover'
+              className='h-8 w-8 rounded-full object-cover shadow-sm'
             />
           )}
         </div>
         {loading ? (
           <Skeleton className='h-6 w-24' />
         ) : (
-          <h1 className='text-xl font-medium'>{systemName}</h1>
+          <h1 className='text-xl font-medium tracking-tight'>{systemName}</h1>
         )}
       </Link>
 
       {/* 主内容区域 */}
-      <div className='container flex items-center pt-16 sm:pt-0'>
+      <div className='container flex min-h-full items-center pt-16 sm:pt-0'>
         <div className='mx-auto flex w-full flex-col justify-center px-4 py-8 sm:w-[480px] sm:p-8'>
-          {/* 卡片式容器 - 添加玻璃拟态效果和阴影 */}
+          {/* 卡片式容器 - 玻璃拟态效果 */}
           <div
-            className='landing-animate-scale-in rounded-2xl border border-border/50 bg-card/80 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl dark:border-border/20'
+            className='landing-animate-scale-in group relative overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br from-card/95 via-card/90 to-card/80 p-8 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-2px_rgba(0,0,0,0.05),0_10px_40px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-300 hover:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.08),0_2px_4px_-2px_rgba(0,0,0,0.05),0_20px_60px_rgba(0,0,0,0.08)] dark:border-border/20 dark:from-card/80 dark:via-card/70 dark:to-card/60'
             style={{ animationDelay: '100ms' }}
           >
-            {children}
+            {/* 卡片顶部装饰线 */}
+            <div className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent' />
+            
+            {/* 卡片内容 */}
+            <div className='relative z-10'>
+              {children}
+            </div>
+
+            {/* 底部渐变光晕 */}
+            <div
+              aria-hidden
+              className='pointer-events-none absolute -bottom-20 -right-20 h-40 w-40 rounded-full opacity-10 blur-3xl'
+              style={{
+                background: 'radial-gradient(circle, oklch(0.65 0.15 200 / 60%) 0%, transparent 70%)',
+              }}
+            />
           </div>
         </div>
       </div>

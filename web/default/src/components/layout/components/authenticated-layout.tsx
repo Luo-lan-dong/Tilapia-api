@@ -37,6 +37,25 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
     <LayoutProvider>
       <SearchProvider>
         <SidebarProvider defaultOpen={defaultOpen} className='flex-col'>
+          {/* 渐变背景 - 与主页Hero保持一致 */}
+          <div
+            aria-hidden
+            className='fixed inset-0 -z-20 opacity-30 dark:opacity-[0.15]'
+            style={{
+              background: [
+                'radial-gradient(ellipse 60% 50% at 20% 20%, oklch(0.72 0.18 250 / 80%) 0%, transparent 70%)',
+                'radial-gradient(ellipse 50% 40% at 80% 15%, oklch(0.65 0.15 200 / 60%) 0%, transparent 70%)',
+                'radial-gradient(ellipse 40% 35% at 40% 80%, oklch(0.70 0.12 280 / 40%) 0%, transparent 70%)',
+              ].join(', '),
+            }}
+          />
+
+          {/* 网格图案背景 */}
+          <div
+            aria-hidden
+            className='fixed inset-0 -z-20 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black_20%,transparent_100%)] bg-[size:4rem_4rem] opacity-[0.06]'
+          />
+
           <SkipToMain />
           <AppHeader />
           <div className='flex min-h-0 w-full flex-1'>
